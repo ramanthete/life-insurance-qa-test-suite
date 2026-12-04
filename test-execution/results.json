@@ -1,0 +1,247 @@
+[
+  {
+    "id": "TC_NB_001",
+    "actual": [],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_002",
+    "actual": [
+      "Sum Assured must be at least 1,00,000"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_003",
+    "actual": [],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_004",
+    "actual": [
+      "Policy Term must be 10 to 30 years"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_005",
+    "actual": [],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_006",
+    "actual": [],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_007",
+    "actual": [
+      "Policy Term must be 10 to 30 years"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_008",
+    "actual": [
+      "Annual Premium must be greater than 0"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_NB_009",
+    "actual": [
+      "Years Paid must be between 0 and Policy Term"
+    ],
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_001",
+    "actual": 30,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_002",
+    "actual": 15,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_003",
+    "actual": "In Grace",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_004",
+    "actual": "Lapsed",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_005",
+    "actual": "In Grace",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_006",
+    "actual": "Paid-Up",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_GR_007",
+    "actual": "In Grace",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_LP_001",
+    "actual": "Lapsed",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_LP_002",
+    "actual": "Lapsed",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_LP_003",
+    "actual": 0,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_LP_004",
+    "actual": 0,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_LP_005",
+    "actual": 0,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_PU_001",
+    "actual": "Paid-Up",
+    "status": "Pass"
+  },
+  {
+    "id": "TC_PU_002",
+    "actual": 125000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_PU_003",
+    "actual": 50000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_PU_004",
+    "actual": 155555,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_PU_005",
+    "actual": 165000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_001",
+    "actual": 0,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_002",
+    "actual": 30000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_003",
+    "actual": 45000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_004",
+    "actual": 100000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_005",
+    "actual": 175000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_006",
+    "actual": 240000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_SR_007",
+    "actual": 300000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_RV_001",
+    "actual": true,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_RV_002",
+    "actual": false,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_RV_003",
+    "actual": false,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_RV_004",
+    "actual": true,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_001",
+    "actual": 540000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_002",
+    "actual": 500000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_003",
+    "actual": 262500,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_004",
+    "actual": 450000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_005",
+    "actual": 495833,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_006",
+    "actual": 40000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_DC_007",
+    "actual": 500000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_MT_001",
+    "actual": 870000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_MT_002",
+    "actual": 400000,
+    "status": "Pass"
+  },
+  {
+    "id": "TC_MT_003",
+    "actual": "Fully Paid",
+    "status": "Pass"
+  }
+]

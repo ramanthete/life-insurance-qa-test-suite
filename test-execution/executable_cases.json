@@ -1,0 +1,747 @@
+[
+  {
+    "id": "TC_NB_001",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": []
+  },
+  {
+    "id": "TC_NB_002",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 99999,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": [
+      "Sum Assured must be at least 1,00,000"
+    ]
+  },
+  {
+    "id": "TC_NB_003",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 100000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": []
+  },
+  {
+    "id": "TC_NB_004",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 9,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": [
+      "Policy Term must be 10 to 30 years"
+    ]
+  },
+  {
+    "id": "TC_NB_005",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 10,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": []
+  },
+  {
+    "id": "TC_NB_006",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 30,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": []
+  },
+  {
+    "id": "TC_NB_007",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 31,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": [
+      "Policy Term must be 10 to 30 years"
+    ]
+  },
+  {
+    "id": "TC_NB_008",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 0,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": [
+      "Annual Premium must be greater than 0"
+    ]
+  },
+  {
+    "id": "TC_NB_009",
+    "fn": "validate",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 21,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": [
+      "Years Paid must be between 0 and Policy Term"
+    ]
+  },
+  {
+    "id": "TC_GR_001",
+    "fn": "gracePeriodDays",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {
+      "mode": "Yearly"
+    },
+    "exp": 30
+  },
+  {
+    "id": "TC_GR_002",
+    "fn": "gracePeriodDays",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {
+      "mode": "Monthly"
+    },
+    "exp": 15
+  },
+  {
+    "id": "TC_GR_003",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 30
+    },
+    "args": {},
+    "exp": "In Grace"
+  },
+  {
+    "id": "TC_GR_004",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 31
+    },
+    "args": {},
+    "exp": "Lapsed"
+  },
+  {
+    "id": "TC_GR_005",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Monthly",
+      "vestedBonus": 0,
+      "daysOverdue": 15
+    },
+    "args": {},
+    "exp": "In Grace"
+  },
+  {
+    "id": "TC_GR_006",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Monthly",
+      "vestedBonus": 0,
+      "daysOverdue": 16
+    },
+    "args": {},
+    "exp": "Paid-Up"
+  },
+  {
+    "id": "TC_GR_007",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Quarterly",
+      "vestedBonus": 0,
+      "daysOverdue": 30
+    },
+    "args": {},
+    "exp": "In Grace"
+  },
+  {
+    "id": "TC_LP_001",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 60
+    },
+    "args": {},
+    "exp": "Lapsed"
+  },
+  {
+    "id": "TC_LP_002",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 0,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 31
+    },
+    "args": {},
+    "exp": "Lapsed"
+  },
+  {
+    "id": "TC_LP_003",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 60
+    },
+    "args": {
+      "policyMonths": 24
+    },
+    "exp": 0
+  },
+  {
+    "id": "TC_LP_004",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 60
+    },
+    "args": {},
+    "exp": 0
+  },
+  {
+    "id": "TC_LP_005",
+    "fn": "maturityBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 400
+    },
+    "args": {
+      "terminalBonus": 50000
+    },
+    "exp": 0
+  },
+  {
+    "id": "TC_PU_001",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 2,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 31
+    },
+    "args": {},
+    "exp": "Paid-Up"
+  },
+  {
+    "id": "TC_PU_002",
+    "fn": "paidUpSumAssured",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 45
+    },
+    "args": {},
+    "exp": 125000
+  },
+  {
+    "id": "TC_PU_003",
+    "fn": "paidUpSumAssured",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 2,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 45
+    },
+    "args": {},
+    "exp": 50000
+  },
+  {
+    "id": "TC_PU_004",
+    "fn": "paidUpSumAssured",
+    "data": {
+      "sumAssured": 333333,
+      "annualPremium": 50000,
+      "term": 15,
+      "fullYearsPaid": 7,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 45
+    },
+    "args": {},
+    "exp": 155555
+  },
+  {
+    "id": "TC_PU_005",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 40000,
+      "daysOverdue": 45
+    },
+    "args": {
+      "policyMonths": 70
+    },
+    "exp": 165000
+  },
+  {
+    "id": "TC_SR_001",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 0
+  },
+  {
+    "id": "TC_SR_002",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 2,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 30000
+  },
+  {
+    "id": "TC_SR_003",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 3,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 45000
+  },
+  {
+    "id": "TC_SR_004",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 4,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 100000
+  },
+  {
+    "id": "TC_SR_005",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 7,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 175000
+  },
+  {
+    "id": "TC_SR_006",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 8,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 240000
+  },
+  {
+    "id": "TC_SR_007",
+    "fn": "surrenderValue",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 10,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": 300000
+  },
+  {
+    "id": "TC_RV_001",
+    "fn": "revivalEligible",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 1825
+    },
+    "args": {},
+    "exp": true
+  },
+  {
+    "id": "TC_RV_002",
+    "fn": "revivalEligible",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 1826
+    },
+    "args": {},
+    "exp": false
+  },
+  {
+    "id": "TC_RV_003",
+    "fn": "revivalEligible",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": false
+  },
+  {
+    "id": "TC_RV_004",
+    "fn": "revivalEligible",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 400
+    },
+    "args": {},
+    "exp": true
+  },
+  {
+    "id": "TC_DC_001",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 40000,
+      "daysOverdue": 0
+    },
+    "args": {
+      "policyMonths": 60
+    },
+    "exp": 540000
+  },
+  {
+    "id": "TC_DC_002",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 100000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 2,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {
+      "policyMonths": 24
+    },
+    "exp": 500000
+  },
+  {
+    "id": "TC_DC_003",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 100000,
+      "annualPremium": 10000,
+      "term": 30,
+      "fullYearsPaid": 25,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {
+      "policyMonths": 300
+    },
+    "exp": 262500
+  },
+  {
+    "id": "TC_DC_004",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 20
+    },
+    "args": {
+      "policyMonths": 60
+    },
+    "exp": 450000
+  },
+  {
+    "id": "TC_DC_005",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 5,
+      "mode": "Monthly",
+      "vestedBonus": 0,
+      "daysOverdue": 10
+    },
+    "args": {
+      "policyMonths": 60
+    },
+    "exp": 495833
+  },
+  {
+    "id": "TC_DC_006",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {
+      "suicide": true,
+      "policyMonths": 11
+    },
+    "exp": 40000
+  },
+  {
+    "id": "TC_DC_007",
+    "fn": "deathBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 1,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {
+      "suicide": true,
+      "policyMonths": 12
+    },
+    "exp": 500000
+  },
+  {
+    "id": "TC_MT_001",
+    "fn": "maturityBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 20,
+      "mode": "Yearly",
+      "vestedBonus": 320000,
+      "daysOverdue": 0
+    },
+    "args": {
+      "terminalBonus": 50000
+    },
+    "exp": 870000
+  },
+  {
+    "id": "TC_MT_002",
+    "fn": "maturityBenefit",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 10,
+      "mode": "Yearly",
+      "vestedBonus": 150000,
+      "daysOverdue": 400
+    },
+    "args": {
+      "terminalBonus": 50000
+    },
+    "exp": 400000
+  },
+  {
+    "id": "TC_MT_003",
+    "fn": "policyStatus",
+    "data": {
+      "sumAssured": 500000,
+      "annualPremium": 50000,
+      "term": 20,
+      "fullYearsPaid": 20,
+      "mode": "Yearly",
+      "vestedBonus": 0,
+      "daysOverdue": 0
+    },
+    "args": {},
+    "exp": "Fully Paid"
+  }
+]

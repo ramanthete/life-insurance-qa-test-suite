@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Servicing Simulator</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; background: #f3f5f9; margin: 0; color: #1d2433; }
+  header { background: #1f3864; color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 20px; } header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 20px; padding: 20px 24px; max-width: 1100px; }
+  .card { background: #fff; border: 1px solid #d6dbe6; border-radius: 6px; padding: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 7px; border: 1px solid #b8c0d0; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+  .row { display: flex; gap: 10px; } .row > div { flex: 1; }
+  button { margin-top: 14px; width: 100%; padding: 9px; background: #1f3864; color: #fff; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 8px; border-bottom: 1px solid #e4e8f0; } td:last-child { text-align: right; font-weight: 600; }
+  .errors { color: #b00020; font-size: 13px; } .status { display: inline-block; padding: 2px 10px; border-radius: 10px; background: #e7f1fb; }
+  footer { padding: 0 24px 20px; font-size: 12px; color: #667; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Policy Servicing Simulator</h1>
+  <p>Sample traditional endowment product &middot; Lapse, Paid-Up, Surrender, Revival, Death Claim, Maturity</p>
+</header>
+<main>
+  <form class="card" id="f" novalidate>
+    <label for="sa">Sum Assured (&#8377;)</label><input id="sa" type="number" value="500000">
+    <label for="ap">Annual Premium (&#8377;)</label><input id="ap" type="number" value="50000">
+    <div class="row">
+      <div><label for="term">Policy Term (yrs)</label><input id="term" type="number" value="20"></div>
+      <div><label for="yp">Full Years Paid</label><input id="yp" type="number" value="5"></div>
+    </div>
+    <label for="mode">Premium Mode</label>
+    <select id="mode"><option>Yearly</option><option>Half-Yearly</option><option>Quarterly</option><option>Monthly</option></select>
+    <div class="row">
+      <div><label for="vb">Vested Bonus (&#8377;)</label><input id="vb" type="number" value="0"></div>
+      <div><label for="od">Days Overdue</label><input id="od" type="number" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="tb">Terminal Bonus (&#8377;)</label><input id="tb" type="number" value="0"></div>
+      <div><label for="pm">Policy Age (months)</label><input id="pm" type="number" value="60"></div>
+    </div>
+    <label><input id="sui" type="checkbox" style="width:auto"> Death due to suicide</label>
+    <button type="submit">Calculate</button>
+  </form>
+  <section class="card">
+    <div class="errors" id="err"></div>
+    <table id="out"></table>
+  </section>
+</main>
+<footer>Sample rules for learning and test practice only. See docs/Business_Rules.md. Not any insurer's actual product or system.</footer>
+<script src="policy.js"></script>
+<script>
+const fmt = n => '₹ ' + Number(n).toLocaleString('en-IN');
+const num = id => Number(document.getElementById(id).value);
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = { sumAssured: num('sa'), annualPremium: num('ap'), term: num('term'), fullYearsPaid: num('yp'),
+              mode: document.getElementById('mode').value, vestedBonus: num('vb'), daysOverdue: num('od') };
+  const err = Policy.validate(p), out = document.getElementById('out');
+  document.getElementById('err').innerHTML = err.join('<br>');
+  if (err.length) { out.innerHTML = ''; return; }
+  const rows = [
+    ['Policy Status', '<span class="status">' + Policy.policyStatus(p) + '</span>'],
+    ['Grace Period', Policy.gracePeriodDays(p.mode) + ' days'],
+    ['Total Premiums Paid', fmt(Policy.totalPremiumsPaid(p))],
+    ['Paid-Up Sum Assured', fmt(Policy.paidUpSumAssured(p))],
+    ['GSV Factor', Policy.gsvFactor(p.fullYearsPaid) + '%'],
+    ['Surrender Value', fmt(Policy.surrenderValue(p))],
+    ['Revival Eligible', Policy.revivalEligible(p) ? 'Yes' : 'No'],
+    ['Death Benefit', fmt(Policy.deathBenefit(p, { suicide: document.getElementById('sui').checked, policyMonths: num('pm') }))],
+    ['Maturity Benefit', fmt(Policy.maturityBenefit(p, num('tb')))],
+  ];
+  out.innerHTML = rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
+});
+document.getElementById('f').requestSubmit();
+</script>
+</body>
+</html>
