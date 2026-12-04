@@ -58,6 +58,11 @@ python tools/build.py --report    # rebuild CSV, Excel, RTM and execution report
 └── tools/            Build script for the test artefacts
 ```
 
+## Related projects
+
+- [Proposal Form & Underwriting – QA Test Suite](https://github.com/ramanthete/proposal-underwriting-qa)
+- [Premium Billing & Revival – QA Test Suite](https://github.com/ramanthete/premium-billing-revival-qa)
+
 ## About me
 
 **Raman Thete** – Software Test Engineer with 2+ years of experience testing life insurance applications on Life Asia (AS400): New Business, Policy Servicing, Lapse, Paid-Up, Surrender, Death Claims and Maturity.
